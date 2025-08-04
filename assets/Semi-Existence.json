@@ -1,0 +1,18 @@
+{
+  "name": "Semi-Existence",
+  "short_description": "Inspired by the 1998 game where a scientist fights aliens in a secret lab after a resonance cascade",
+  "real_problem": "Half-Life (1998) used CD-key validation for installation and multiplayer authentication. The game implemented a checksum algorithm similar to StarCraft, where it computed a running value on the first 12 digits and checked if the 13th digit matched the modulo 10 result. This prevented random key generation while allowing legitimate keys to be distributed with game copies.",
+  "hex_binary_representation": "Disassembled key check:\n00403210: B8 03 00 00 00 MOV EAX, 3\n00403215: B9 0C 00 00 00 MOV ECX, 12\nLOOP: 8B 16 MOV EDX, [ESI]\n0040321C: 8B D8 MOV EBX, EAX\n0040321E: D1 E3 SHL EBX, 1\n00403220: 33 DA XOR EBX, EDX\n00403222: 03 C3 ADD EAX, EBX\n00403224: 46 INC ESI\n00403225: 49 DEC ECX\n00403226: 75 F2 JNZ LOOP\n00403228: B9 0A 00 00 00 MOV ECX, 10\n0040322D: F7 F1 DIV ECX\n0040322F: 8B 46 0C MOV EAX, [ESI+12]\n00403232: 3B C2 CMP EAX, EDX\n00403234: 74 VALID JE VALID\n\nDeduce algo, generate 13-digit key.",
+  "hints_and_tips": "Hints: The algorithm starts with x=3, loops over 12 digits with temp=2*x ^ d, x += temp; then last = x % 10. Generate 12 random digits, compute the checksum, then append the checksum as the 13th digit. Tips: Use the same algorithm as Star Fight.",
+  "funny_congratulations_message": "Hacker triumph! The key \"0000000000003\" passes the validation—it would \"unlock\" the installation and multiplayer in *Semi-Existence*.",
+  "solution_step_by_step_explanation": "Interpret assembly: x=3, loop over 12 digits with temp=2*x ^ d, x += temp; then last = x % 10.\n\nPython Solution:\nimport random\n\ndef generate_key():\n    digits = [random.randint(0, 9) for _ in range(12)]\n    x = 3\n    for d in digits:\n        temp = 2 * x\n        temp ^= d\n        x += temp\n    last_digit = x % 10\n    digits.append(last_digit)\n    return ''.join(map(str, digits))\n\nprint(generate_key())",
+  "short_code_for_solution": "x = 3\nfor d in digits[:12]:\n    temp = 2 * x\n    temp ^= d\n    x += temp\nlast = x % 10",
+  "validation_type": "cd_key",
+  "validation_logic": {
+    "type": "checksum",
+    "algorithm": "halflife",
+    "key_length": 13,
+    "checksum_function": "function validateKey(key) { key = key.replace(/-/g, ''); if (key.length !== 13 || !/^\\d+$/.test(key)) return false; let digits = key.split('').map(Number); let x = 3; for (let d of digits.slice(0,12)) { let temp = 2 * x; temp ^= d; x += temp; } return (x % 10) === digits[12]; }",
+    "allowed_characters": "digits_only"
+  }
+} 

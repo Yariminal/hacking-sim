@@ -1,0 +1,18 @@
+{
+  "name": "Wolf Lair",
+  "short_description": "Inspired by the 2001 game where you infiltrate a Nazi castle full of occult horrors and super soldiers",
+  "real_problem": "Return to Castle Wolfenstein (2001) used CD-key validation for installation and multiplayer authentication. The game implemented a checksum algorithm that validated 20-character alphanumeric keys by mapping characters to values (0-9 as 0-9, A-Z as 10-35) and checking if the sum was divisible by 37. This prevented random key generation while allowing legitimate keys to be distributed with game copies.",
+  "hex_binary_representation": "Disassembled installer validation:\n00400000: B9 00 00 00 00 MOV ECX,0\n00400005: 8A 16 MOV DL,[ESI]\n00400007: 80 FA 30 CMP DL,'0'\n... (convert char to val, add to sum in EAX)\n... (loop for 20 chars)\n004000XX: B9 25 00 00 00 MOV ECX,37\n004000XX: F7 F1 DIV ECX\n004000XX: 85 D2 TEST EDX,EDX\n004000XX: 74 VALID JE VALID\n\nDeduce algo: sum mapped values (0-9=face, A=10-Z=35) %37==0. Generate 20-char (0-9A-Z) key.",
+  "hints_and_tips": "Hints: The algorithm maps characters to values: 0-9 as 0-9, A-Z as 10-35. Sum all mapped values and check if divisible by 37. Tips: Generate 19 random characters, calculate their sum, then add a final character that makes the total divisible by 37.",
+  "funny_congratulations_message": "Hacker victory! The key \"UVQQBKII3P1T2EZAAFBZ\" passes the validation—it would \"unlock\" the installation and multiplayer in *Wolf Lair*. Solid work generating a valid serial!",
+  "solution_step_by_step_explanation": "Generate a 20-character alphanumeric string (0-9, A-Z) where mapped values (0-9 as is, A=10 to Z=35) sum to a multiple of 37.\n\nPython Solution:\nimport random\n\ndef generate_key():\n    while True:\n        chars = []\n        partial_sum = 0\n        for _ in range(19):\n            if random.random() < 0.3:\n                val = random.randint(0, 9)\n                char = str(val)\n            else:\n                val = random.randint(10, 35)\n                char = chr(ord('A') + (val - 10))\n            chars.append(char)\n            partial_sum += val\n        needed = (37 - (partial_sum % 37)) % 37\n        if needed == 0:\n            last_char = '0'\n            break\n        elif 1 <= needed <= 9:\n            last_char = str(needed)\n            break\n        elif 10 <= needed <= 35:\n            last_char = chr(ord('A') + (needed - 10))\n            break\n    key = ''.join(chars) + last_char\n    return key\n\nprint(generate_key())",
+  "short_code_for_solution": "def validate(key):\n    sum = 0\n    for char in key.upper():\n        if '0' <= char <= '9': val = ord(char) - ord('0')\n        elif 'A' <= char <= 'Z': val = ord(char) - ord('A') + 10\n        sum += val\n    return sum % 37 == 0",
+  "validation_type": "cd_key",
+  "validation_logic": {
+    "type": "checksum",
+    "algorithm": "wolfenstein",
+    "key_length": 20,
+    "checksum_function": "function validateKey(key) { key = key.toUpperCase(); let sum = 0; for (let char of key) { let val; if ('0' <= char && char <= '9') val = char.charCodeAt(0) - '0'.charCodeAt(0); else if ('A' <= char && char <= 'Z') val = char.charCodeAt(0) - 'A'.charCodeAt(0) + 10; else return false; sum += val; } return sum % 37 === 0 && key.length === 20; }",
+    "allowed_characters": "alphanumeric"
+  }
+} 

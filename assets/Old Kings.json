@@ -1,0 +1,18 @@
+{
+  "name": "Old Kings",
+  "short_description": "Inspired by the 1997 game where you build civilizations from the Stone Age to Iron Age, gathering resources and conquering foes.",
+  "real_problem": "Age of Empires (1997) used a 20-digit serial number for installation, with a simple checksum where the sum of all digits must be divisible by 7 to validate and proceed with setup. This prevented random guesses, but crackers reverse-engineered the installer EXE to deduce the algo and created keygens to generate valid serials. The game also had a CD-check for data loading, but the serial was the primary install barrier. No unique multiplayer keys; piracy was common with shared serials.",
+  "hex_binary_representation": "Disassembled serial validation (x86, at offset 0x00400000, based on documented checksum loop in installer):\n\n00400000: B8 00 00 00 00          MOV EAX, 0       ; sum = 0\n00400005: B9 14 00 00 00          MOV ECX, 20      ; loop for 20 digits\n0040000A: LOOP_START:\n0040000A: 8A 16                   MOV DL, [ESI]    ; load digit char\n0040000C: 80 EA 30                SUB DL, '0'      ; convert to int (0-9)\n0040000F: 03 C2                   ADD EAX, EDX     ; sum += digit\n00400011: 46                      INC ESI          ; next char\n00400012: 49                      DEC ECX\n00400013: 75 F5                   JNZ LOOP_START   ; loop\n00400015: B9 07 00 00 00          MOV ECX, 7       ; divisor 7\n0040001A: F7 F1                   DIV ECX          ; EDX = sum % 7\n0040001C: 85 D2                   TEST EDX, EDX    ; check if 0\n0040001E: 74 05                   JZ SHORT VALID   ; if %7==0, valid\n00400020: EB 03                   JMP INVALID      ; else invalid\n\nHex view at offset 0x001E: 74 05\n\nDeduce checksum, generate 20-digit serial (sum %7==0).",
+  "hints_and_tips": "Hints: Serial checksum is digit sum loop (ADD after SUB '0'), DIV 7, TEST EDX==0 for %7==0. To gen, sum 19 digits, set last=(7 - partial%7)%7. Ignore dashes. Tips: Trace ADD loop (ECX=20 counter). Real keygens were C programs outputting random valid serials. Use Python for sum or gen with random. For CD-check, separate JNE NOP patch after file CALL.",
+  "funny_congratulations_message": "Empire expanded! You've conquered the CD-key code—now age up your civ without the serial stone age!",
+  "solution_step_by_step_explanation": "1. Deduce algo from assembly: Sum 20 digits (convert char to int via SUB '0'), check sum %7==0 via DIV and TEST EDX.\n2. To gen: Random 19 digits (0-9), compute partial sum, set last = (7 - (partial %7)) %7.\n3. Format as XXXXX-XXXXX-XXXXX-XXXXX (dashes optional).\n4. Verify: Sum digits, confirm divisible by 7 (e.g., 91 %7==0).\n5. Real keygens looped random and validated sum %7==0.",
+  "short_code_for_solution": "# Generate valid serial for Old Kings\nimport random\n\ndef generate_key():\n    digits = [random.randint(0, 9) for _ in range(19)]\n    partial_sum = sum(digits)\n    last = (7 - (partial_sum % 7)) % 7\n    digits.append(last)\n    key = ''.join(map(str, digits))\n    return f'{key[:5]}-{key[5:10]}-{key[10:15]}-{key[15:]}'\n\nprint(generate_key())",
+  "validation_type": "cd_key",
+  "validation_logic": {
+    "type": "checksum",
+    "algorithm": "age_of_empires",
+    "key_length": 20,
+    "checksum_function": "function validateKey(key) { key = key.replace(/-/g, ''); if (key.length !== 20 || !/^\\d+$/.test(key)) return false; let sum = 0; for (let d of key) sum += parseInt(d); return sum % 7 === 0; }",
+    "allowed_characters": "digits_only"
+  }
+}

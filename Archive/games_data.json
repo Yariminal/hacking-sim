@@ -1,0 +1,574 @@
+{
+"games": [
+{
+"id": 1,
+"original": "Tomb Raider (1996)",
+"rename": "Grave Digger",
+"protection_type": "CD-Check (No Key)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "binary_patch",
+"description": "Simulate patching the EXE to bypass CD-in-drive check.",
+"assembly_snippet": "CMP EAX, 1 ; Check if CD present\nJE no_cd ; Jump if equal (CD found)\n; Patch: Change JE (0x74) to JMP (0xEB) to always jump",
+"offset": "0x100",
+"original_bytes": "74 05",
+"patch_bytes": "EB 05",
+"validation": "Check if patched bytes force always success."
+}
+},
+{
+"id": 2,
+"original": "Resident Evil (1996)",
+"rename": "Zombie House",
+"protection_type": "CD-Check (No Key)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "binary_patch",
+"description": "Patch to NOP the disc verification routine.",
+"assembly_snippet": "CALL CheckCD ; Call to verify CD\nJZ fail ; Jump if zero (no CD)\n; Patch: NOP the CALL (90 90 90) or change JZ to JMP",
+"offset": "0x200",
+"original_bytes": "E8 XX XX XX XX 74 10",
+"patch_bytes": "90 90 90 90 90 EB 10",
+"validation": "Simulate execution to bypass fail branch."
+}
+},
+{
+"id": 3,
+"original": "Diablo (1996)",
+"rename": "Devil Hack",
+"protection_type": "CD-Check (No Key)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "binary_patch",
+"description": "Bypass CD insert check by forcing true result.",
+"assembly_snippet": "TEST EAX, EAX ; Test CD status\nJNZ success ; Jump if not zero\n; Patch: Change JNZ to JMP",
+"offset": "0x300",
+"original_bytes": "85 C0 75 08",
+"patch_bytes": "85 C0 EB 08",
+"validation": "Always jump to success."
+}
+},
+{
+"id": 4,
+"original": "Command & Conquer: Red Alert (1996)",
+"rename": "Orders & Chaos: Tank Tango",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "10-digit serial with checksum (sum % 10 == 0).",
+"length": 10,
+"charset": "numeric",
+"algo": "Sum of digits modulo 10 equals 0."
+}
+},
+{
+"id": 5,
+"original": "Fallout (1997)",
+"rename": "Nuke World",
+"protection_type": "CD-Check (No Key)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "binary_patch",
+"description": "Patch to skip CD verification.",
+"assembly_snippet": "MOV EAX, [CD_STATUS]\nCMP EAX, 1\nJNE fail\n; Patch: Set EAX to 1 always (B8 01 00 00 00)",
+"offset": "0x400",
+"original_bytes": "8B 05 XX XX XX XX 3D 01 00 00 00 75 XX",
+"patch_bytes": "B8 01 00 00 00 90 90 90 90 90 EB XX",
+"validation": "Force CD present."
+}
+},
+{
+"id": 6,
+"original": "Age of Empires (1997)",
+"rename": "Old Kings",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char alphanumeric with pattern checks (e.g., sum % 11 == 0).",
+"length": 25,
+"charset": "alphanum",
+"algo": "Map to numbers, sum % 11 == 0."
+}
+},
+{
+"id": 7,
+"original": "StarCraft (1998)",
+"rename": "Star Fight",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "13-digit key, 13th verifies first 12 via checksum.",
+"length": 13,
+"charset": "numeric",
+"algo": "Last digit = (sum of first 12 * 3) % 10 or similar simple verification."
+}
+},
+{
+"id": 8,
+"original": "Half-Life (1998)",
+"rename": "Semi-Existence",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char key with hash function.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Simple hash check (e.g., sum mapped values % modulus == 0)."
+}
+},
+{
+"id": 9,
+"original": "Baldur's Gate (1998)",
+"rename": "Wizard Door",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Multi-segment string checks.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Segments sum to specific values."
+}
+},
+{
+"id": 10,
+"original": "SimCity 3000 (1999)",
+"rename": "Build Town",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Numeric validation (e.g., 25 digits, checksum).",
+"length": 25,
+"charset": "numeric",
+"algo": "Sum % 9 == 0."
+}
+},
+{
+"id": 11,
+"original": "Unreal Tournament (1999)",
+"rename": "Fake Fight",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char with checksum.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Checksum calculation on string."
+}
+},
+{
+"id": 12,
+"original": "The Sims (2000)",
+"rename": "Fake Lives",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "20-char with sum/pattern checks.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Pattern-based validation."
+}
+},
+{
+"id": 13,
+"original": "Diablo II (2000)",
+"rename": "Devil Sequel",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Hard",
+"puzzle_data": {
+"type": "keygen",
+"description": "26-char base-36 with complex encoding.",
+"length": 26,
+"charset": "alphanum_base36",
+"algo": "Blizzard's proprietary hash and encoding."
+}
+},
+{
+"id": 14,
+"original": "Deus Ex (2000)",
+"rename": "God Hack",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Alphanumeric with modular arithmetic.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Modular sum check."
+}
+},
+{
+"id": 15,
+"original": "Black & White (2001)",
+"rename": "Mono Chrome",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Hash-based validation.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Simple hash function."
+}
+},
+{
+"id": 16,
+"original": "Max Payne (2001)",
+"rename": "Pain Max",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char checksum.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Checksum on characters."
+}
+},
+{
+"id": 17,
+"original": "Return to Castle Wolfenstein (2001)",
+"rename": "Wolf Lair",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "20-char alphanumeric, sum of mapped values % 37 == 0 (A=10, Z=35).",
+"length": 20,
+"charset": "alphanum_upper",
+"algo": "Map digits 0-9, A-Z=10-35, sum %37==0."
+}
+},
+{
+"id": 18,
+"original": "Warcraft III (2002)",
+"rename": "War Craft",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Hard",
+"puzzle_data": {
+"type": "keygen",
+"description": "26-char with shifts and mods.",
+"length": 26,
+"charset": "alphanum",
+"algo": "Blizzard battle.net algo with bit shifts."
+}
+},
+{
+"id": 19,
+"original": "Battlefield 1942 (2002)",
+"rename": "War Field",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char validation.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Validation formula (checksum)."
+}
+},
+{
+"id": 20,
+"original": "Age of Mythology (2002)",
+"rename": "Myth Age",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Numeric patterns like AoE.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Pattern and sum checks."
+}
+},
+{
+"id": 21,
+"original": "Neverwinter Nights (2002)",
+"rename": "Endless Cold",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "String-based checks, 35-char.",
+"length": 35,
+"charset": "alphanum",
+"algo": "Authentication code."
+}
+},
+{
+"id": 22,
+"original": "Mafia (2002)",
+"rename": "Mob Boss",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Alphanumeric sums.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Sum checks."
+}
+},
+{
+"id": 23,
+"original": "Splinter Cell (2002)",
+"rename": "Sneak Split",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "20-char hash.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Hash validation."
+}
+},
+{
+"id": 24,
+"original": "The Elder Scrolls III: Morrowind (2002)",
+"rename": "Old Rolls: Elf Island",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Modular checks, no key required in some versions but CD.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Modular arithmetic."
+}
+},
+{
+"id": 25,
+"original": "Grand Theft Auto: Vice City (2002)",
+"rename": "Big Steal: Neon Crime",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Simple patterns.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Pattern validation."
+}
+},
+{
+"id": 26,
+"original": "Call of Duty (2003)",
+"rename": "Duty Call",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "20-char checksum algo.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Checksum."
+}
+},
+{
+"id": 27,
+"original": "Half-Life 2 (2004)",
+"rename": "Semi-Life Again",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char with Steam/offline algo.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Steam hash."
+}
+},
+{
+"id": 28,
+"original": "Doom 3 (2004)",
+"rename": "Demon Three",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Arithmetic generation.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Arithmetic ops."
+}
+},
+{
+"id": 29,
+"original": "Far Cry (2004)",
+"rename": "Distant Scream",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char mods.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Modular checks."
+}
+},
+{
+"id": 30,
+"original": "The Sims 2 (2004)",
+"rename": "Fake Lives Sequel",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Expanded patterns.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Pattern checks."
+}
+},
+{
+"id": 31,
+"original": "Rome: Total War (2004)",
+"rename": "Empire Build: Sword Swing",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Validation formulas.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Formula validation."
+}
+},
+{
+"id": 32,
+"original": "Need for Speed: Underground 2 (2004)",
+"rename": "Speed Need: Street Race",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "20-char checksums.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Checksum."
+}
+},
+{
+"id": 33,
+"original": "Counter-Strike: Source (2004)",
+"rename": "Anti-Terror: Gun Game",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Tied to Half-Life algos.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Similar to Half-Life hash."
+}
+},
+{
+"id": 34,
+"original": "Civilization IV (2005)",
+"rename": "Civ Build",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "Multi-segment math ops.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Math operations on segments."
+}
+},
+{
+"id": 35,
+"original": "Battlefield 2 (2005)",
+"rename": "War Field Sequel",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "25-char hash.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Hash validation."
+}
+},
+{
+"id": 36,
+"original": "F.E.A.R. (2005)",
+"rename": "Scare Fest",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Alphanumeric checks.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Checks on string."
+}
+},
+{
+"id": 37,
+"original": "Quake 4 (2005)",
+"rename": "Shake Four",
+"protection_type": "CD-Key (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "16-digit building on prior.",
+"length": 16,
+"charset": "numeric",
+"algo": "Prior Quake algo extension."
+}
+},
+{
+"id": 38,
+"original": "Icewind Dale (2000)",
+"rename": "Frozen Door",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "keygen",
+"description": "Key with validation.",
+"length": 20,
+"charset": "alphanum",
+"algo": "Validation check."
+}
+},
+{
+"id": 39,
+"original": "Grim Fandango (1998)",
+"rename": "Bone Joke",
+"protection_type": "Serial Number (Yes)",
+"difficulty": "Medium",
+"puzzle_data": {
+"type": "keygen",
+"description": "CD-key for install.",
+"length": 25,
+"charset": "alphanum",
+"algo": "Install validation."
+}
+},
+{
+"id": 40,
+"original": "Myst (1993)",
+"rename": "Puzzle Island",
+"protection_type": "CD-Check (No Key)",
+"difficulty": "Easy",
+"puzzle_data": {
+"type": "binary_patch",
+"description": "Binary patch for no-CD.",
+"assembly_snippet": "CALL VerifyCD ; Check CD\nTEST AL, AL\nJZ no_cd\n; Patch: NOP CALL",
+"offset": "0x500",
+"original_bytes": "E8 XX XX XX XX 84 C0 74 XX",
+"patch_bytes": "90 90 90 90 90 84 C0 EB XX",
+"validation": "Bypass CD check."
+}
+}
+]
+}

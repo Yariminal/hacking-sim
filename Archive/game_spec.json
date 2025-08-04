@@ -1,0 +1,104 @@
+{
+  "web_game_spec": {
+    "game_title": "Hacking Sim: Retro Crackers",
+    "description": "A web-based puzzle game where players 'hack' fictionalized versions of classic PC games by solving real reverse-engineered protection puzzles (CD-keys, cheat codes, binary patches). Teaches coding, math, and software history through nostalgic challenges. Built for web with HTML5, CSS, JS (suggest frameworks like Phaser for retro visuals or plain Vanilla JS for simplicity).",
+    "visual_theme": {
+      "style": "retro-futuristic",
+      "details": "Pixelated fonts (e.g., like DOS terminals), neon glows on UI elements, CRT scanlines filter via CSS shaders, color palette: dark blues/greens with pink/orange accents. Backgrounds: Circuit board patterns mixed with futuristic holograms. Sound: Chiptune music, beeps for interactions.",
+      "assets": [
+        "Pixel art icons for games (e.g., car for racing games, sword for RPGs)",
+        "Animated loading screens with 'cracking' progress bars",
+        "UI elements: Buttons with hover glow, terminals for code input"
+      ]
+    },
+    "platforms": ["web"],
+    "tech_stack_suggestions": {
+      "frontend": "HTML5, CSS3, JavaScript (ES6+)",
+      "libraries": [
+        "Pyodide for in-browser Python interpreter (to run user scripts safely)",
+        "Ace Editor or Monaco for code editing UI",
+        "Hexdump.js or custom hex viewer for binary editor",
+        "LocalStorage for progress saving"
+      ],
+      "hosting": "Any static host like GitHub Pages, Netlify; no backend needed unless adding multiplayer leaderboards"
+    },
+    "menus": {
+      "main_menu": {
+        "options": [
+          "Start New Game",
+          "Load Progress",
+          "Settings (difficulty, sound, visuals)",
+          "Tutorial/How to Play",
+          "Credits/About"
+        ]
+      },
+      "game_selection_menu": {
+        "description": "Grid or list of 40+ games from the regenerated list, unlocked progressively. Each card shows funny rename, brief desc, difficulty level, and lock icon if not unlocked.",
+        "sorting": "By era (1990s-2000s), difficulty, or alphabetical"
+      },
+      "in_game_menu": {
+        "options": [
+          "Hints (tiered: basic, advanced, code snippet)",
+          "Tools (open hex editor, Python runner)",
+          "Pause/Exit to Menu",
+          "Submit Guess"
+        ]
+      },
+      "settings_menu": {
+        "options": [
+          "Difficulty: Easy (more hints, simpler puzzles), Medium (standard), Hard (time limits, no hints)",
+          "Visual Filters: CRT On/Off, Color Mode (Monochrome/Full)",
+          "Sound: Volume, Mute",
+          "Accessibility: High Contrast, Larger Text"
+        ]
+      }
+    },
+    "progress_system": {
+      "mechanics": "Level-based unlocks: Complete a game to unlock the next batch (e.g., 1990s games first). Track solved puzzles, stars (1-3 per game based on hints used/no code help). Save via LocalStorage: JSON blob with {unlocked_games: [], stars: {}, total_score: int}.",
+      "ui": "Progress bar on main menu (e.g., 'Cracked 15/40 Systems'), achievement badges for milestones (e.g., 'Checksum Master' for keygen puzzles)."
+    },
+    "difficulty_levels": {
+      "per_game": "Assign to each game based on puzzle complexity (e.g., simple checksum=Easy, complex hash=Hard). In list: Add 'difficulty': 'Easy/Medium/Hard' to each entry.",
+      "adjustments": {
+        "Easy": "Provide partial solutions, unlimited hints, auto-validate scripts.",
+        "Medium": "Standard hints, script runner with error feedback.",
+        "Hard": "Obfuscated formulas, time-based scoring, manual validation only."
+      }
+    },
+    "tools_integration": {
+      "binary_hex_editor": {
+        "when_needed": "For CD-check puzzles: Simulate a small binary file (e.g., 100 bytes array in JS), display as hex dump. Allow editing bytes (e.g., change opcode from 74 (JE) to EB (JMP)). Validate patch by 'running' simulated code.",
+        "ui": "Modal window with hex grid, ASCII view, search/replace. Use for puzzles like 'Bypass CD check at offset 0x100'."
+      },
+      "python_script_runner": {
+        "description": "In-browser Python via Pyodide: Load on demand. Users write/edit scripts in a code editor to solve (e.g., generate keys, unscramble). Run button executes, shows output/console. Sandboxed—no file/net access.",
+        "ui": "Integrated terminal: Code pane, run button, output pane. Preload with puzzle-specific stubs (e.g., def validate_key(key): ...). Check user output against expected (e.g., if script prints valid key, auto-submit).",
+        "limitations": "Simple scripts only (no heavy compute); error handling with friendly messages."
+      },
+      "other_tools": [
+        "Calculator widget for math puzzles",
+        "Bit manipulator (shift/and/or visualizer)"
+      ]
+    },
+    "gameplay_flow": {
+      "steps": [
+        "Select game from menu (shows challenge desc, problem, hints).",
+        "Solve: Use tools, write code, submit guess.",
+        "On success: Show explanation (with script/manual), award stars, unlock next.",
+        "Failure: Retry with penalty (e.g., hint cost) or hints."
+      ],
+      "puzzle_types": [
+        "Keygen: Generate valid serial.",
+        "Cheat Unscramble: Reverse bit-permutation.",
+        "Binary Patch: Edit hex to bypass check."
+      ]
+    },
+    "games_list_reference": "Use the regenerated list from previous interaction. For each: {id: #, original: '...', rename: '...', protection_type: '...', difficulty: 'Easy/Medium/Hard', puzzle_data: {formula: '...', sequence: [...], etc.}} Store as JSON asset loaded at runtime.",
+    "tutorial": "Intro level: Simple puzzle (e.g., easy checksum), walkthrough using tools.",
+    "monetization_expansion_ideas": [
+      "Free core, DLC for more games/eras.",
+      "Leaderboards via optional backend.",
+      "Themes/skins unlockable."
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+"game_challenge_template": {
+"description": "This JSON template instructs an LLM on how to generate a complete response for a game challenge in the hacking sim. For a given game (e.g., from the list with its funny rename and original inspiration), the LLM should research the real protection mechanism (CD-key/serial algorithm, cheat code obfuscation, or CD-check binary patch) using tools like web_search or browse_page if needed. Then, structure the output exactly as specified below, adapting content to the game's specifics. Prioritize educational coding: Always include a Python script (or Assembly if low-level binary patching) in the Step-by-Step Explanation, emphasizing scripts for solving. Adjust names/codes to fit the funny rename (e.g., tweak cheat codes to use initials from the rename if original uses game initials). Keep responses engaging, nostalgic, and fun.",
+"sections": [
+{
+"section_name": "### [Funny Rename] Challenge",
+"instructions": "Start with a welcome message: 'Welcome to the hacking sim! You've selected [Funny Rename] (inspired by the [year] game where [brief fun description of gameplay]).' Describe the protection type (e.g., serial for installation, cheat obfuscation, CD-check). Explain the real mechanism briefly, based on reverse-engineered info."
+},
+{
+"section_name": "#### The Problem to Solve",
+"instructions": "Present the extracted sequence/formula/check from the binary (e.g., scrambled bytes for cheats, validation function pseudocode for keys, or disassembly snippet for CD-checks). For CD-checks, simulate a binary patch puzzle: Show a simplified assembly code block with a conditional jump to bypass. Define the goal: e.g., 'Find the [N]-character string that matches after scrambling' or 'Generate a key where sum % M == 0' or 'Patch the assembly by changing bytes at offset X to NOP the check'."
+},
+{
+"section_name": "Hints for solving:",
+"instructions": "Provide 3-5 bullet points: Explain key concepts (e.g., bit mapping, modular arithmetic, assembly opcodes like JE to JMP). Suggest scripting in Python for inversion/brute-force. For binary patches, hint at hex editing or assembly changes. Mention small search spaces for manual tries."
+},
+{
+"section_name": "Reply with your guess...",
+"instructions": "End the challenge prompt with: 'Reply with your guess (e.g., "The key is ABC123")—I'll check if it validates and "activate" it if correct. Stuck? Ask for hints or try another. [Fun thematic sign-off].'"
+},
+{
+"section_name": "### Verification: Success!",
+"instructions": "This section is generated only after user submits a correct guess. Confirm success: 'Hacker victory! The [key/code/patch] [does what in game]. You've cracked it!' Add nostalgic flair."
+},
+{
+"section_name": "#### Step-by-Step Explanation: Solving with Python [or Assembly if applicable]",
+"instructions": "Prioritize Python for algorithms/checksums (inversion or brute-force scripts). For binary patches, use Assembly snippets or Python to simulate hex edits. Include: Runnable code block with functions (e.g., generate_key or unscramble). Example run output. How It Works: Numbered breakdown of code logic. Manual Method: Bit-by-bit or math steps for transparency. Notes: Educational tips, scalability, real cracker parallels."
+},
+{
+"section_name": "#### Next Level?",
+"instructions": "Wrap up: 'Cheat/key activated—imagine [game scenario]! Want another from the list (e.g., "[suggest one]"), or refine the sim? Your move!'"
+}
+],
+"general_guidelines": [
+"Use tools (e.g., web_search 'Return to Castle Wolfenstein CD key algorithm') to ensure accurate, documented mechanisms—avoid fabricating.",
+"For no-key games (CD-check): Simulate patch with simple x86 assembly (e.g., 'CMP EAX,1; JE fail; -> change to JMP'). Provide Python to 'apply' the patch virtually.",
+"Adapt to user feedback: Emphasize coding learning, adjust names to funny rename without subtitles if original is simple.",
+"Keep JSON unused in responses; this is for internal LLM prompting."
+]
+}
+}

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacking Sim - Retro Edition</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: monospace;
+            font-size: 16px;
+            margin: 0;
+            padding: 20px;
+            overflow: auto;
+            display: flex;
+        }
+        
+        #sidebar {
+            width: 200px;
+            padding: 10px;
+            border-right: 2px solid #0f0;
+            background: rgba(0, 0, 0, 0.8);
+            height: 100vh;
+            overflow-y: auto;
+        }
+        
+        #main {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        #container {
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px solid #0f0;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 20px #0f0;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            text-shadow: 0 0 5px #0f0;
+        }
+        
+        select, input, button, textarea {
+            background: #111;
+            color: #0f0;
+            border: 1px solid #0f0;
+            font-family: monospace;
+            padding: 5px;
+        }
+        
+        button:hover {
+            background: #0f0;
+            color: #000;
+        }
+        
+        #welcome {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        #challenge {
+            white-space: pre-wrap;
+            background: #222;
+            padding: 10px;
+            border: 1px dashed #0f0;
+            margin: 10px 0;
+        }
+        
+        #debug-mode {
+            margin: 10px 0;
+        }
+        
+        #debug-input {
+            width: 100px;
+        }
+        
+        #debug-output {
+            margin-top: 5px;
+            color: #ff0;
+        }
+        
+        #tips-section {
+            margin: 10px 0;
+        }
+        
+        #tips {
+            display: none;
+            background: #222;
+            padding: 10px;
+            border: 1px solid #0f0;
+        }
+        
+        #console {
+            margin-top: 20px;
+        }
+        
+        #code-input {
+            width: 100%;
+            height: 100px;
+        }
+        
+        #console-output {
+            background: #222;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #0f0;
+        }
+        
+        #result {
+            margin-top: 10px;
+            white-space: pre-wrap;
+            font-weight: bold;
+        }
+        
+        /* Retro CRT Shader Effect */
+        .crt {
+            position: relative;
+        }
+        
+        .crt::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+        
+        .crt::after {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: rgba(18, 16, 16, 0.1);
+            opacity: 0;
+            z-index: 2;
+            pointer-events: none;
+            animation: flicker 0.15s infinite;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.27861; }
+            5% { opacity: 0.34769; }
+            10% { opacity: 0.23604; }
+            15% { opacity: 0.90626; }
+            20% { opacity: 0.18128; }
+            25% { opacity: 0.83891; }
+            30% { opacity: 0.65583; }
+            35% { opacity: 0.67807; }
+            40% { opacity: 0.26559; }
+            45% { opacity: 0.84693; }
+            50% { opacity: 0.96019; }
+            55% { opacity: 0.08594; }
+            60% { opacity: 0.20313; }
+            65% { opacity: 0.71988; }
+            70% { opacity: 0.53455; }
+            75% { opacity: 0.37288; }
+            80% { opacity: 0.71428; }
+            85% { opacity: 0.70419; }
+            90% { opacity: 0.7003; }
+            95% { opacity: 0.36108; }
+            100% { opacity: 0.24387; }
+        }
+        
+        /* Glitch effect */
+        @keyframes glitch {
+            0% { text-shadow: 1px 0 #f00, -1px 0 #00f; }
+            50% { text-shadow: -1px 0 #f00, 1px 0 #00f; }
+            100% { text-shadow: 1px 0 #f00, -1px 0 #00f; }
+        }
+        
+        h1 {
+            animation: glitch 0.5s infinite alternate;
+        }
+    </style>
+</head>
+<body class="crt">
+    <div id="sidebar">
+        <h2>Progress</h2>
+        <ul id="progress-list"></ul>
+    </div>
+    <div id="main">
+        <div id="container">
+            <h1>Hacking Sim</h1>
+            <p>Welcome, Aspiring Cracker! Select a game to hack:</p>
+            <select id="game-select">
+                <option value="">-- Choose a Game --</option>
+            </select>
+            <div id="welcome"></div>
+            <div id="challenge"></div>
+            <div id="tips-section">
+                <button id="toggle-tips">Toggle Tips</button>
+                <div id="tips" style="display: none;">
+                    Tips:\n- Analyze the assembly snippet to deduce the algorithm.\n- Trace registers like EAX for checksums or EBX for temp values.\n- Use bit operations (SHL for shift, XOR, ADD) in Python to simulate.\n- For keys, generate random prefixes and compute the last digit/checksum.\n- For patches, identify conditional jumps (JNE, JZ) and replace with NOP (90) or JMP (EB).\n- Write a Python script to test your deduced logic.
+                </div>
+            </div>
+            <div id="debug-mode">
+                <input type="password" id="debug-input" placeholder="Debug Password">
+                <button id="debug-submit">Enter Debug Mode</button>
+                <div id="debug-output"></div>
+            </div>
+            <input type="text" id="answer" placeholder="Enter key/patch...">
+            <button id="submit">Hack It!</button>
+            <div id="result"></div>
+            <div id="console">
+                <h2>Pseudo Python/C Console</h2>
+                <p>Test simple scripts (runs as JS eval for POC):</p>
+                <textarea id="code-input"></textarea>
+                <button id="run-code">Run Code</button>
+                <div id="console-output"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gameFiles = [
+            "assets/games/Demon Door.json",
+            "assets/games/Duke Boom'em Alien Bash.json",
+            "assets/games/Shake & Quake Monster Mash.json",
+            "assets/games/Wolf Lair.json",
+            "assets/games/Grave Digger.json",
+            "assets/games/Zombie House.json",
+            "assets/games/Devil Hack.json",
+            "assets/games/Orders & Chaos Tank Tango.json",
+            "assets/games/Nuke World.json",
+            "assets/games/Old Kings.json",
+            "assets/games/Star Fight.json",
+            "assets/games/Semi-Existence.json"
+        ];
+
+        let games = [];
+        let currentGameIndex = -1;
+        let solvedGames = JSON.parse(localStorage.getItem('solvedGames') || '[]');
+
+        const select = document.getElementById('game-select');
+        const welcomeDiv = document.getElementById('welcome');
+        const challengeDiv = document.getElementById('challenge');
+        const toggleTipsBtn = document.getElementById('toggle-tips');
+        const tipsDiv = document.getElementById('tips');
+        const debugInput = document.getElementById('debug-input');
+        const debugSubmit = document.getElementById('debug-submit');
+        const debugOutput = document.getElementById('debug-output');
+        const answerInput = document.getElementById('answer');
+        const submitBtn = document.getElementById('submit');
+        const resultDiv = document.getElementById('result');
+        const codeInput = document.getElementById('code-input');
+        const runCodeBtn = document.getElementById('run-code');
+        const consoleOutput = document.getElementById('console-output');
+        const progressList = document.getElementById('progress-list');
+
+        async function loadGames() {
+            try {
+                const responses = await Promise.all(
+                    gameFiles.map(file => fetch(file).then(res => res.json()))
+                );
+
+                games = responses.map(data => ({
+                    name: data.name,
+                    description: `(${data.short_description})`,
+                    type: guessTypeFromDescription(data),
+                    challenge: data.hex_binary_representation || "",
+                    formula: data.short_code_for_solution || "",
+                    explanation: data.solution_step_by_step_explanation || data.funny_congratulations_message || "Verification: Success!",
+                    validate: createValidator(data)
+                }));
+
+                updateDropdown();
+                updateProgress();
+            } catch (error) {
+                console.error('Error loading games:', error);
+                // Fallback to a simple message if games can't be loaded
+                games = [];
+                updateDropdown();
+                updateProgress();
+            }
+        }
+
+        function guessTypeFromDescription(data) {
+            const txt = (data.short_description || "").toLowerCase();
+            if (txt.includes("cd") || txt.includes("patch")) return "patch";
+            if (txt.includes("key") || txt.includes("serial")) return "key";
+            return "cheat";
+        }
+
+        function createValidator(data) {
+            const gameName = data.name.toLowerCase();
+            
+            // Cheat code validators (bit-scramble games)
+            if (gameName.includes("demon door")) {
+                return function(guess) {
+                    function scramble(a) {
+                        return (((a & 1) << 7) + ((a & 2) << 5) + (a & 4) + ((a & 8) << 1) + ((a & 16) >> 1) + (a & 32) + ((a & 64) >> 5) + ((a & 128) >> 7)) & 0xFF;
+                    }
+                    const sequence = [0xb2, 0x26, 0x26, 0xaa, 0x26];
+                    if (guess.length !== 5) return false;
+                    for (let i = 0; i < 5; i++) {
+                        if (scramble(guess.charCodeAt(i)) !== sequence[i]) return false;
+                    }
+                    return true;
+                };
+            }
+            
+            if (gameName.includes("duke boom") || gameName.includes("alien bash")) {
+                return function(guess) {
+                    function scramble(a) {
+                        return (((a & 1) << 7) + ((a & 2) << 5) + (a & 4) + ((a & 8) << 1) + ((a & 16) >> 1) + (a & 32) + ((a & 64) >> 5) + ((a & 128) >> 7)) & 0xFF;
+                    }
+                    const sequence = [0x26, 0x76, 0xf2, 0x6a, 0xf6, 0x7a];
+                    if (guess.length !== 6) return false;
+                    for (let i = 0; i < 6; i++) {
+                        if (scramble(guess.charCodeAt(i)) !== sequence[i]) return false;
+                    }
+                    return true;
+                };
+            }
+            
+            if (gameName.includes("shake") || gameName.includes("quake")) {
+                return function(guess) {
+                    function scramble(a) {
+                        return (((a & 1) << 7) + ((a & 2) << 5) + (a & 4) + ((a & 8) << 1) + ((a & 16) >> 1) + (a & 32) + ((a & 64) >> 5) + ((a & 128) >> 7)) & 0xFF;
+                    }
+                    const sequence = [0xf6, 0xfe, 0x26];
+                    if (guess.length !== 3) return false;
+                    for (let i = 0; i < 3; i++) {
+                        if (scramble(guess.charCodeAt(i)) !== sequence[i]) return false;
+                    }
+                    return true;
+                };
+            }
+            
+            // CD-key validators
+            if (gameName.includes("wolf lair")) {
+                return function(key) {
+                    key = key.toUpperCase();
+                    let sum = 0;
+                    for (let char of key) {
+                        let val;
+                        if ('0' <= char && char <= '9') val = char.charCodeAt(0) - '0'.charCodeAt(0);
+                        else if ('A' <= char && char <= 'Z') val = char.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+                        else return false;
+                        sum += val;
+                    }
+                    return sum % 37 === 0 && key.length === 20;
+                };
+            }
+            
+            if (gameName.includes("orders") || gameName.includes("chaos")) {
+                return function(key) {
+                    key = key.replace(/-/g, '');
+                    if (key.length !== 22 || !/^\d+$/.test(key)) return false;
+                    let sum = 0;
+                    for (let d of key) sum += parseInt(d);
+                    return sum % 10 === 0;
+                };
+            }
+            
+            if (gameName.includes("old kings")) {
+                return function(key) {
+                    key = key.replace(/-/g, '');
+                    if (key.length !== 20 || !/^\d+$/.test(key)) return false;
+                    let sum = 0;
+                    for (let d of key) sum += parseInt(d);
+                    return sum % 7 === 0;
+                };
+            }
+            
+            if (gameName.includes("star fight")) {
+                return function(key) {
+                    key = key.replace(/-/g, '');
+                    if (key.length !== 13 || !/^\d+$/.test(key)) return false;
+                    let digits = key.split('').map(Number);
+                    let x = 3;
+                    for (let d of digits.slice(0,12)) {
+                        x += (2 * x) ^ d;
+                    }
+                    return (x % 10) === digits[12];
+                };
+            }
+            
+            if (gameName.includes("semi-existence")) {
+                return function(key) {
+                    key = key.replace(/-/g, '');
+                    if (key.length !== 13 || !/^\d+$/.test(key)) return false;
+                    let digits = key.split('').map(Number);
+                    let x = 3;
+                    for (let d of digits.slice(0,12)) {
+                        let temp = 2 * x;
+                        temp ^= d;
+                        x += temp;
+                    }
+                    return (x % 10) === digits[12];
+                };
+            }
+            
+            // Patch validators
+            if (gameName.includes("grave digger")) {
+                return function(patch) {
+                    return patch.toLowerCase().includes("replace 75 0c with 90 90");
+                };
+            }
+            
+            if (gameName.includes("zombie house")) {
+                return function(patch) {
+                    return patch.toLowerCase().includes("replace 74 0a with eb 0a");
+                };
+            }
+            
+            if (gameName.includes("devil hack")) {
+                return function(patch) {
+                    return patch.toLowerCase().includes("replace 0f 85 0e 00 00 00 with 90 90 90 90 90 90");
+                };
+            }
+            
+            if (gameName.includes("nuke world")) {
+                return function(patch) {
+                    return patch.toLowerCase().includes("replace 75 0f with eb 0f");
+                };
+            }
+            
+            // Default validator
+            return function(input) {
+                return input.trim().length > 3;
+            };
+        }
+
+        function updateDropdown() {
+            select.innerHTML = '<option value="">-- Choose a Game --</option>';
+            games.forEach((game, index) => {
+                const option = document.createElement('option');
+                option.value = index;
+                option.textContent = (solvedGames.includes(index) ? '*' : '') + game.name;
+                select.appendChild(option);
+            });
+        }
+
+        function updateProgress() {
+            progressList.innerHTML = '';
+            solvedGames.forEach(index => {
+                const li = document.createElement('li');
+                li.textContent = games[index].name;
+                progressList.appendChild(li);
+            });
+            if (solvedGames.length === 0) {
+                progressList.innerHTML = '<li>No games solved yet.</li>';
+            }
+        }
+
+        // Start loading games on page load
+        loadGames();
+
+        select.addEventListener('change', (e) => {
+            currentGameIndex = parseInt(e.target.value);
+            if (currentGameIndex >= 0) {
+                const game = games[currentGameIndex];
+                welcomeDiv.textContent = `Welcome to the hacking sim! You've selected ${game.name} ${game.description}`;
+                challengeDiv.textContent = game.challenge;
+                debugOutput.textContent = '';
+                tipsDiv.style.display = 'none';
+                answerInput.value = '';
+                resultDiv.textContent = '';
+            } else {
+                welcomeDiv.textContent = '';
+                challengeDiv.textContent = '';
+            }
+        });
+
+        toggleTipsBtn.addEventListener('click', () => {
+            tipsDiv.style.display = tipsDiv.style.display === 'none' ? 'block' : 'none';
+        });
+
+        debugSubmit.addEventListener('click', () => {
+            if (currentGameIndex < 0) return;
+            if (debugInput.value === 'Admin') {
+                debugOutput.textContent = games[currentGameIndex].formula;
+            } else {
+                debugOutput.textContent = 'Invalid password.';
+            }
+            debugInput.value = '';
+        });
+
+        submitBtn.addEventListener('click', () => {
+            if (currentGameIndex < 0) return;
+            const guess = answerInput.value.trim();
+            const game = games[currentGameIndex];
+            const isValid = game.validate(guess);
+            if (isValid) {
+                resultDiv.textContent = game.explanation;
+                if (!solvedGames.includes(currentGameIndex)) {
+                    solvedGames.push(currentGameIndex);
+                    localStorage.setItem('solvedGames', JSON.stringify(solvedGames));
+                    updateDropdown();
+                    updateProgress();
+                }
+            } else {
+                resultDiv.textContent = "Failure. Try again.";
+            }
+            resultDiv.style.color = isValid ? '#0f0' : '#f00';
+        });
+
+        runCodeBtn.addEventListener('click', () => {
+            const code = codeInput.value.trim();
+            consoleOutput.textContent = '';
+            try {
+                const result = eval(code);
+                consoleOutput.textContent = `Output: ${result}`;
+            } catch (error) {
+                consoleOutput.textContent = `Error: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

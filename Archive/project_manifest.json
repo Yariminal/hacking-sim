@@ -1,0 +1,24 @@
+{
+"project_name": "Hacking Sim: Retro Crackers",
+"version": "1.0.0",
+"description": "Web-based educational puzzle game simulating reverse engineering of classic PC game protections.",
+"author": "Grok-assisted project",
+"dependencies": {
+"frontend": [
+"HTML5",
+"CSS3",
+"JavaScript (ES6+)"
+],
+"libraries": [
+"Pyodide (for Python runtime)",
+"Ace Editor (for code editing)",
+"Hexdump.js (for hex editor)"
+]
+},
+"files": [
+"game_spec.json",
+"challenge_template.json",
+"games_data.json"
+],
+"build_instructions": "Use a static web server. Load JSON files at runtime for dynamic content generation. Implement UI with Vanilla JS or Phaser for retro effects."
+}

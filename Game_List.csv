@@ -1,0 +1,41 @@
+Rank,"Funny Rename (Original, Year)",Protection Type,Brief Real Problem,Complexity Rationale
+1,"Puzzle Island (Myst, 1993)",CD-Check,Disc verification via label/file; patch EXE jump.,Basic: Simple NOP on conditional.
+2,"Demon Door (Doom, 1993)",Cheat Obfuscation,Bit-permuted cheat codes in binary; invert scramble.,"Basic: Single bit mapping, brute-forceable."
+3,"Wolf Three (Wolfenstein 3D, 1992)",Cheat Obfuscation,Obfuscated cheats; reverse bit ops.,"Basic: Similar to Doom, short strings."
+4,"Build Town (SimCity 2000, 1993)",Serial Check,Numeric serial sum %10==0.,Basic: Simple arithmetic sum/modulo.
+5,"Grave Digger (Tomb Raider, 1996)",CD-Check,Disc insert check; hex edit JNE to NOP.,Basic: Standard conditional patch.
+6,"Zombie House (Resident Evil, 1996)",CD-Check,File existence on CD; patch JZ to JMP.,Basic: Flow control change in assembly.
+7,"Devil Hack (Diablo, 1996)",CD-Check,MPQ file on CD; NOP JNE in loop.,Basic: Similar file check patch.
+8,"Orders & Chaos: Tank Tango (C&C Red Alert, 1996)",Serial Check,Multi-part numeric sum %10==0.,Basic: Digit sum modulo.
+9,"Nuke World (Fallout, 1997)",CD-Check,Volume label query; JNE to JMP patch.,Basic: Drive check bypass.
+10,"Old Kings (Age of Empires, 1997)",Serial Check,"Numeric patterns, sum %7==0.",Basic: Simple modular sum.
+11,"Bone Joke (Grim Fandango, 1998)",Serial Check,Alphanumeric checksum.,Basic: Sum-based validation.
+12,"Wizard Door (Baldur's Gate, 1998)",Serial Check,Multi-segment string sums.,Basic: Segmented arithmetic.
+13,"Build Town Sequel (SimCity 3000, 1999)",Serial Check,Numeric formula sum/mod.,Basic: Extended sum check.
+14,"Duke Boom'em: Alien Bash (Duke Nukem 3D, 1996)",Cheat Obfuscation,Bit-scrambled cheats; invert for string.,Medium: Bit permutation with loop.
+15,"Shake & Quake: Monster Mash (Quake, 1996)",Cheat Obfuscation,Bit-permuted cheats; assembly inversion.,Medium: Short bit map loop.
+16,"Star Fight (StarCraft, 1998)",CD-Key,13-digit multiplication/modulo loop.,Medium: Arithmetic loop with XOR.
+17,"Semi-Existence (Half-Life, 1998)",CD-Key,25-char hash with bitwise ops.,Medium: Hash function reversal.
+18,"Fake Fight (Unreal Tournament, 1999)",CD-Key,25-char checksum with patterns.,Medium: String manipulation loop.
+19,"Fake Lives (The Sims, 2000)",CD-Key,20-char sum/pattern checks.,Medium: Multi-step sum.
+20,"Devil Sequel (Diablo II, 2000)",CD-Key,26-char base-36 encoding with shifts.,Medium: Base conversion + modular.
+21,"God Hack (Deus Ex, 2000)",CD-Key,Alphanumeric modular math loop.,Medium: Arithmetic with mods.
+22,"Mono Chrome (Black & White, 2001)",CD-Key,Hash-based validation.,Medium: Simple hash reversal.
+23,"Pain Max (Max Payne, 2001)",Serial Check,25-char checksum with XOR.,Medium: Bitwise in loop.
+24,"Wolf Lair (Return to Castle Wolfenstein, 2001)",Serial Check,Multi-part sum %37==0.,Medium: Mapped values sum/mod.
+25,"War Craft (Warcraft III, 2002)",CD-Key,26-char shifts/mods loop.,Medium: Shift + modular ops.
+26,"War Field (Battlefield 1942, 2002)",CD-Key,25-char validation with patterns.,Medium: Arithmetic patterns.
+27,"Myth Age (Age of Mythology, 2002)",Serial Check,"Numeric patterns like AoE, with loops.",Medium: Extended modular loop.
+28,"Endless Cold (Neverwinter Nights, 2002)",CD-Key,String-based hash checks.,Hard: Multi-segment hash inversion.
+29,"Mob Boss (Mafia, 2002)",Serial Check,Alphanumeric sums with complex mods.,Hard: Layered arithmetic.
+30,"Sneak Split (Splinter Cell, 2002)",CD-Key,20-char hash with bitwise loops.,Hard: Hash reversal.
+31,"Old Rolls: Elf Island (The Elder Scrolls III: Morrowind, 2002)",CD-Key,Modular checks with encoding.,Hard: Multi-step modular.
+32,"Big Steal: Neon Crime (Grand Theft Auto: Vice City, 2002)",CD-Key,Simple patterns but with hash.,Hard: Pattern + hash.
+33,"Duty Call (Call of Duty, 2003)",CD-Key,20-char checksum algo with shifts.,Hard: Shifted checksum loop.
+34,"Semi-Life Again (Half-Life 2, 2004)",CD-Key,25-char Steam/offline hash.,Hard: Integrated hash system.
+35,"Demon Three (Doom 3, 2004)",Serial Check,Arithmetic generation with loops.,Hard: Multi-loop arithmetic.
+36,"Distant Scream (Far Cry, 2004)",CD-Key,25-char mods with bitwise.,Hard: Modular + bit ops.
+37,"Fake Lives Sequel (The Sims 2, 2004)",CD-Key,Expanded patterns with hash.,Hard: Complex patterns.
+38,"Empire Build: Sword Swing (Rome: Total War, 2004)",CD-Key,Validation formulas with encoding.,Hard: Formula-based hash.
+39,"Speed Need: Street Race (Need for Speed: Underground 2, 2004)",Serial Check,20-char checksums with loops.,Hard: Layered checksum.
+40,"Anti-Terror: Gun Game (Counter-Strike: Source, 2004)",CD-Key,Tied to Half-Life algos with Steam.,Hard: Integrated/multi-key system.
